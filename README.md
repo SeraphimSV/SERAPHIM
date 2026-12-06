@@ -1,4 +1,4 @@
-﻿# SERAPHIM v3.8.0
+# SERAPHIM v3.8.0
 
 **Автономный комбайн для Windows и Android (без облаков, аккаунтов и сторонних приложений на смартфоне).**
 
@@ -51,7 +51,7 @@ winget install -e --id Genymobile.scrcpy; winget install -e --id Gyan.FFmpeg; wi
 * **Для основной версии `Setup`** — при первом запуске Wi-Fi стрима нажмите **«Разрешить доступ»** (только для частных сетей) в стандартном окне Защитника Windows, которое появится автоматически.
 * **Для версии `Pro (WinGet)`** — выполните в **PowerShell от имени Администратора**:
   ```powershell
-  \$mtx = (Get-ChildItem "\(env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "mediamtx.exe" -Recurse \vert{} Select-Object -First 1).FullName; if (\)mtx) { Remove-NetFirewallRule -DisplayName "Seraphim MediaMTX" -ErrorAction SilentlyContinue; New-NetFirewallRule -DisplayName "Seraphim MediaMTX" -Direction Inbound -Program \$mtx -Action Allow -Profile Private } else { Write-Warning "Файл mediamtx.exe не найден." }
+  $mtx = (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "mediamtx.exe" -Recurse | Select-Object -First 1).FullName; if ($mtx) { Remove-NetFirewallRule -DisplayName "Seraphim MediaMTX" -ErrorAction SilentlyContinue; New-NetFirewallRule -DisplayName "Seraphim MediaMTX" -Direction Inbound -Program $mtx -Action Allow -Profile Private } else { Write-Warning "Файл mediamtx.exe не найден." }
   ```
 
 ---
@@ -122,7 +122,7 @@ If the mobile player fails to load over **Wi-Fi**, allow inbound connections for
 * **For `Setup` (All-in-One) Edition** — click **Allow access** (Private networks only) in the Windows Defender Firewall prompt that pops up automatically on first launch.
 * **For `Pro (WinGet)` Edition** — run in **PowerShell as Administrator**:
   ```powershell
-  \$mtx = (Get-ChildItem "\(env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "mediamtx.exe" -Recurse \vert{} Select-Object -First 1).FullName; if (\)mtx) { Remove-NetFirewallRule -DisplayName "Seraphim MediaMTX" -ErrorAction SilentlyContinue; New-NetFirewallRule -DisplayName "Seraphim MediaMTX" -Direction Inbound -Program \$mtx -Action Allow -Profile Private } else { Write-Warning "mediamtx.exe not found." }
+  $mtx = (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "mediamtx.exe" -Recurse | Select-Object -First 1).FullName; if ($mtx) { Remove-NetFirewallRule -DisplayName "Seraphim MediaMTX" -ErrorAction SilentlyContinue; New-NetFirewallRule -DisplayName "Seraphim MediaMTX" -Direction Inbound -Program $mtx -Action Allow -Profile Private } else { Write-Warning "mediamtx.exe not found." }
   ```
 
 ---
